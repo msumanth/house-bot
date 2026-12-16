@@ -124,6 +124,7 @@ class GraspPlan:
     opening_mm: float
     force_n: float
     yaw_rad: float
+    tcp_mm: Vec3 = (0.0, 0.0, 0.0)  # tool point for this mode, in the head frame (see planner.TCP_MM)
 
 
 @dataclass(frozen=True)

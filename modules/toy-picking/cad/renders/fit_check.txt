@@ -1,0 +1,26 @@
+OK    opening=0mm  rackA_palm
+OK    opening=0mm  rackA_rackB
+OK    opening=0mm  fingerA_fingerB
+OK    opening=0mm  fingerA_palm
+OK    opening=0mm  fingerA_stems
+OK    opening=0mm  cradle_palm
+OK    opening=0mm  cradle_racks
+OK    opening=0mm  stems_palm
+OK    opening=55mm  rackA_palm
+OK    opening=55mm  rackA_rackB
+OK    opening=55mm  fingerA_fingerB
+OK    opening=55mm  fingerA_palm
+OK    opening=55mm  fingerA_stems
+OK    opening=55mm  cradle_palm
+OK    opening=55mm  cradle_racks
+OK    opening=55mm  stems_palm
+OK    opening=110mm  rackA_palm
+OK    opening=110mm  rackA_rackB
+OK    opening=110mm  fingerA_fingerB
+OK    opening=110mm  fingerA_palm
+OK    opening=110mm  fingerA_stems
+OK    opening=110mm  cradle_palm
+OK    opening=110mm  cradle_racks
+OK    opening=110mm  stems_palm
+MESH  opening=0mm  rack/pinion overlap file: 37816 bytes (non-zero = teeth engaged; exact tooth phasing is set at assembly)
+MESH  opening=110mm  rack/pinion overlap file: 30429 bytes (non-zero = teeth engaged; exact tooth phasing is set at assembly)

@@ -123,8 +123,7 @@ class SimRobot:
             return [HeadSensors(30.0, 10.0 if mode == Mode.COMBINED else 0.0, vac * min(1, k / 3), 0.0, False,
                                 t0 + 0.1 * k) for k in range(13)]
         # magnet (or combined on a metal toy)
-        tof = 1.0 if ok else 25.0
-        return [HeadSensors(30.0, 10.0 if mode == Mode.COMBINED else 0.0, 0.0, tof, True, t0 + 0.1 * k)
+        return [HeadSensors(30.0, 10.0 if mode == Mode.COMBINED else 0.0, 0.0, 30.0, k == 0 or ok, t0 + 0.1 * k)
                 for k in range(3)]
 
     def execute(self, a: C.Action) -> List[C.Event]:

@@ -4,7 +4,8 @@ Per-mode rules from the v1 design ("How it knows the toy is held"):
 
     Gripper  fingers stop before fully closing AND servo load rises to the set force
     Suction  vacuum reaches the target and holds for 0.5 s
-    Magnet   palm distance reads ~0 AND the toy's weight shows (prototype: ToF + no slip)
+    Magnet   the metal sensor beside the magnet still sees steel after the 5 cm lift
+             (prototype; production adds the wrist load check from the design)
 """
 from __future__ import annotations
 
@@ -16,7 +17,6 @@ GRIP_EMPTY_GAP_MM = 3.0  # fingers closed on nothing
 GRIP_MIN_LOAD_PCT = 25.0
 SUCTION_TARGET_KPA = -40.0
 SUCTION_HOLD_S = 0.5
-MAGNET_MAX_GAP_MM = 3.0
 
 
 def grip_held(s: HeadSensors, expected_width_mm: float | None = None) -> bool:
@@ -50,7 +50,8 @@ def suction_failed_fast(samples: Sequence[HeadSensors], timeout_s: float = 1.0,
 
 
 def magnet_held(before_lift: HeadSensors, after_lift: HeadSensors) -> bool:
-    return after_lift.tof_mm <= MAGNET_MAX_GAP_MM and before_lift.tof_mm <= MAGNET_MAX_GAP_MM
+    """Steel under the magnet stem before and after the lift: the toy came up with it."""
+    return before_lift.metal and after_lift.metal
 
 
 def is_held(mode: Mode, samples: Sequence[HeadSensors], expected_width_mm: float | None = None) -> bool:

@@ -41,3 +41,14 @@ def test_grip_force_scales_with_weight_and_is_capped():
 def test_pre_grasp_is_10cm_above_for_top():
     plan = P.grasp_plan(toy(label=Label.FLAT, size=(250, 200, 10), pos=(1, 0, 0.005)), Mode.SUCTION)
     assert math.isclose(plan.pre_grasp_m[2] - plan.grasp_m[2], 0.10)
+
+
+def test_tcp_offsets_match_cad_params():
+    import re
+    from pathlib import Path
+    text = (Path(__file__).resolve().parents[2] / "cad" / "params.scad").read_text()
+    val = lambda name: float(re.search(rf"^{name}\s*=\s*(-?[\d.]+)", text, re.M).group(1))
+    assert P.TCP_MM[Mode.SUCTION][1] == -val("stem_y")
+    assert P.TCP_MM[Mode.MAGNET][1] == val("stem_y") + 17          # magnet offset in magnet_tip()
+    assert P.TCP_MM[Mode.MAGNET][2] == val("stem_rest_tip_z")
+    assert P.TCP_MM[Mode.GRIP][2] == -(val("finger_tab") + val("finger_len")) + 10

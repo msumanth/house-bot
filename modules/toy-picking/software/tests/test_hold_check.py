@@ -31,9 +31,10 @@ def test_suction_fails_fast_within_one_second():
     assert not H.suction_failed_fast(weak[:5])
 
 
-def test_magnet_held_by_zero_gap():
-    assert H.magnet_held(s(tof=1), s(tof=1))
-    assert not H.magnet_held(s(tof=1), s(tof=20))  # dropped during lift
+def test_magnet_held_when_steel_still_sensed_after_lift():
+    assert H.magnet_held(s(metal=True), s(metal=True))
+    assert not H.magnet_held(s(metal=True), s(metal=False))  # dropped during lift
+    assert not H.magnet_held(s(metal=False), s(metal=False))
 
 
 def test_combined_needs_holder_and_finger_contact():

@@ -17,6 +17,16 @@ PRE_GRASP_CLEARANCE_M = 0.10  # palm camera corrects the last 10 cm
 OPENING_MARGIN_MM = 20.0
 LIFT_CHECK_M = 0.05  # lift 5 cm then check the hold
 
+# Tool centre point of each mode in the head frame (mm): palm bottom face at z = 0,
+# fingers along x, suction stem at y = -34, magnet stem at y = +34 with the magnet
+# 17 mm further out. Must match cad/params.scad. The arm moves the TCP, not the flange.
+TCP_MM = {
+    Mode.GRIP: (0.0, 0.0, -56.0),        # 10 mm above the finger tips (tips at z = -66)
+    Mode.SUCTION: (0.0, -34.0, -92.0),   # bellows cup lip, stem fully extended
+    Mode.MAGNET: (0.0, 51.0, -80.0),     # magnet face
+    Mode.COMBINED: (0.0, -34.0, -92.0),  # suction holds, fingers steady
+}
+
 
 def distance_xy(a: Tuple[float, ...], b: Tuple[float, ...]) -> float:
     return math.hypot(a[0] - b[0], a[1] - b[1])
@@ -84,7 +94,7 @@ def grasp_plan(obs: Observation, mode: Mode, caps: HeadCaps = HeadCaps(),
     else:
         opening = caps.max_opening_mm  # keep fingers out of the way
     force = grip_force_n(obs, mode, caps)
-    return GraspPlan(mode, approach, pre, grasp, opening, force, yaw)
+    return GraspPlan(mode, approach, pre, grasp, opening, force, yaw, TCP_MM[mode])
 
 
 def grip_force_n(obs: Observation, mode: Mode, caps: HeadCaps = HeadCaps()) -> float:

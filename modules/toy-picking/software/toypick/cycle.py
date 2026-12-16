@@ -52,7 +52,8 @@ class Arrived:
     ok: bool
 @dataclass(frozen=True)
 class Hovering:
-    """Palm is above/beside the toy; carries the palm metal sensor reading."""
+    """Head is at the pre-grasp pose. ``metal`` comes from a light touch probe with the
+    magnet stem (the M8 inductive sensor only reaches 2 mm), or None if not probed."""
     ok: bool
     metal: Optional[bool] = None
 @dataclass(frozen=True)
