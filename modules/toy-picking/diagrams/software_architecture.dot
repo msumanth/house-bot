@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, label="Software: functional core, imperative shell", labelloc=t, nodesep=0.4, ranksep=0.8];
+  node  [shape=box, style="rounded,filled", fillcolor="#f5f7fa", color="#7b8794", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#52606d"];
+  subgraph cluster_core { label="Pure functions, immutable data (unit tested)"; style="rounded"; color="#2f6fbd"; fontname="Helvetica";
+    models [label="models.py\nfrozen dataclasses"];
+    ms [label="mode_select.py\nsafety_gate, score_modes,\nplan_attempts, blend_with_experience"];
+    pl [label="planner.py\nnearest_first, park_pose,\ngrasp_plan, grip_force_n, TCP_MM"];
+    hc [label="hold_check.py\ngrip / suction / magnet held"];
+    cy [label="cycle.py\nstep(ctx, event) → (ctx, actions)"];
+    proto [label="hbproto.py\nframes + CRC-8\n(shared with firmware)"];
+  }
+  subgraph cluster_shell { label="Side effects (thin)"; style="rounded,dashed"; color="#9aa5b1"; fontname="Helvetica";
+    head [label="head.py SerialHead\nUSB serial to Pico"];
+    sim [label="sim.py SimRobot + runner\n(guessed physics)"];
+    robot [label="Robot driver (later)\narm, base, camera"];
+    fw [label="firmware/head_controller\nPico: head_logic + board"];
+  }
+  ms -> cy; pl -> cy; models -> ms; models -> pl; models -> hc;
+  cy -> sim [label="actions"]; sim -> cy [label="events"];
+  cy -> robot [label="actions", style=dashed]; robot -> cy [label="events", style=dashed];
+  hc -> sim; head -> proto; fw -> proto; head -> fw [dir=both, label="USB"];
+}

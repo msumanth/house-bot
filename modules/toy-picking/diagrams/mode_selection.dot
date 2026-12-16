@@ -1,0 +1,23 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, label="Mode selection rules v1 (software/toypick/mode_select.py)", labelloc=t, nodesep=0.3, ranksep=0.4];
+  node  [shape=box, style="rounded,filled", fillcolor="#f5f7fa", color="#7b8794", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#52606d"];
+
+  obs [label="Observation\nlabel, size, mass, texture,\nflat patch, metal (probe)", fillcolor="#e3edf9", color="#2f6fbd"];
+  gate [label="Rule 1: safety gate", shape=diamond, style="filled", fillcolor="#fde8e1", color="#c2410c"];
+  sk [label="Skip", fillcolor="#fff7e6"];
+  subgraph cluster_s { label="Score every mode 0..1 (independent pure functions)"; style="rounded,dashed"; color="#9aa5b1"; fontname="Helvetica";
+    m [label="Rule 2: MAGNET\nsteel sensed 0.9 · diecast/tile label 0.75\nno flat face −0.3 · sensor says no steel → 0\nover 500 g → 0.05", fillcolor="#fbe9e1", color="#c2410c"];
+    s [label="Rule 3: SUCTION\nsmooth patch ≥ 40 mm 0.7 · flat item +0.2\nball ≥ 10 cm +0.15 · rough −0.25\nfabric / studs / holes → 0 · over 600 g → 0.1", fillcolor="#e0f2ef", color="#2a9d8f"];
+    g [label="Rule 4: GRIP (default)\n0.6 · plush +0.3 · block/brick/figure +0.2\nthin < 15 mm −0.3 · over 600 g −0.15\ntoo wide for 110 mm → 0.05", fillcolor="#e3edf9", color="#2f6fbd"];
+    c [label="Rule 5: COMBINED\nbest of magnet/suction + 0.12 if over 400 g\n(−0.1 otherwise); needs grip ≥ 0.2", fillcolor="#efe7fd", color="#7c3aed"];
+  }
+  rank [label="Sort best first (ties: magnet, suction, grip, combined)\nkeep scores ≥ 0.2, pad by repeating to 3 tries"];
+  learn [label="Optional: blend with logged success rate\n(Beta prior, weight 10 attempts)", style="rounded,dashed"];
+  out [label="Tries, e.g. (SUCTION, GRIP, SUCTION)", fillcolor="#e3edf9", color="#2f6fbd"];
+
+  obs -> gate; gate -> sk [label="unsafe"]; gate -> m; gate -> s; gate -> g;
+  m -> c; s -> c; g -> c;
+  m -> rank; s -> rank; g -> rank; c -> rank;
+  rank -> learn [style=dashed]; learn -> out [style=dashed]; rank -> out;
+}

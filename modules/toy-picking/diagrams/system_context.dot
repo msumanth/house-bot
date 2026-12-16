@@ -1,0 +1,35 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, label="Toy-picking module in the House bot (prototype TPH-0)", labelloc=t, nodesep=0.5, ranksep=0.8, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fillcolor="#f5f7fa", color="#7b8794", fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=9, color="#52606d"];
+
+  subgraph cluster_base { label="Base (fixed)"; style="rounded,dashed"; color="#9aa5b1"; fontname="Helvetica";
+    compute [label="Main computer\n(Jetson-class)\ntoypick package:\nmode select, planner,\ncycle state machine"];
+    safety  [label="Safety controller\n(separate MCU)\nowns E-stop loop", fillcolor="#fde8e1", color="#c2410c"];
+    psu     [label="48 V battery →\n12 V converter"];
+    pump    [label="Vacuum pump\n(prototype: on head\nharness)"];
+  }
+  subgraph cluster_arm { label="Arm + lift (HB-Link)"; style="rounded,dashed"; color="#9aa5b1"; fontname="Helvetica";
+    arm [label="6-joint arm\n(prototype: any arm with\nan HB-Wrist-lite flange)"];
+  }
+  subgraph cluster_head { label="Three-mode head (HB-Wrist)"; style="rounded"; color="#2f6fbd"; fontname="Helvetica";
+    ctl    [label="Head controller\nRaspberry Pi Pico\nMicroPython", fillcolor="#e3edf9", color="#2f6fbd"];
+    grip   [label="Fin-ray fingers\nrack + pinion\nSTS3215 servo"];
+    suck   [label="Suction stem\n30 mm bellows cup\nvalve + pressure sensor"];
+    mag    [label="Magnet stem\nholding magnet\n+ M8 metal sensor"];
+    tof    [label="Palm ToF\nVL53L0X"];
+  }
+  cam [label="Head RGB-D camera\n(toy detector)", shape=box];
+  app [label="Owner app / voice /\nschedule: \"Tidy toys\"", shape=box, style="rounded", fillcolor="white"];
+
+  app -> compute [label="start"];
+  cam -> compute [label="observations"];
+  compute -> arm [label="TCP goals\n(via motion guard)"];
+  compute -> ctl [label="HB head protocol\nUSB serial (CAN-FD later)", color="#2f6fbd", fontcolor="#2f6fbd"];
+  ctl -> grip; ctl -> suck; ctl -> mag; tof -> ctl;
+  pump -> suck [label="vacuum line"];
+  psu -> ctl [label="12 V"];
+  safety -> ctl [label="E-stop loop\n(cuts 12 V actuators)", color="#c2410c", fontcolor="#c2410c"];
+  safety -> arm [label="E-stop loop", color="#c2410c", fontcolor="#c2410c"];
+  arm -> ctl [style=invis];
+}

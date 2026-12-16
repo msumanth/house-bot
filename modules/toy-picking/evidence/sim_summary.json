@@ -1,0 +1,72 @@
+{
+  "runs": 200,
+  "toys_total": 6000,
+  "toys_attempted": 5649,
+  "picked_total": 5632,
+  "pick_rate_of_all_toys": 0.939,
+  "first_try_rate": 0.882,
+  "within_2_tries_rate": 0.982,
+  "within_3_tries_rate": 0.997,
+  "mean_run_minutes": 9.12,
+  "max_run_minutes": 11.36,
+  "mean_seconds_per_picked_toy": 19.4,
+  "mode_attempts": {
+    "magnet": 1240,
+    "grip": 3631,
+    "suction": 1440,
+    "combined": 109
+  },
+  "mode_success_rate": {
+    "magnet": 0.905,
+    "grip": 0.875,
+    "suction": 0.859,
+    "combined": 0.872
+  },
+  "success_by_label": {
+    "ball": 0.99,
+    "block": 0.995,
+    "brick": 0.999,
+    "diecast": 1.0,
+    "figure": 1.0,
+    "flat": 0.998,
+    "magnetic_tile": 0.995,
+    "plush": 0.998
+  },
+  "first_mode_by_label": {
+    "ball": {
+      "suction": 627
+    },
+    "block": {
+      "grip": 1057
+    },
+    "brick": {
+      "grip": 810
+    },
+    "diecast": {
+      "magnet": 594
+    },
+    "figure": {
+      "grip": 863
+    },
+    "flat": {
+      "suction": 593
+    },
+    "magnetic_tile": {
+      "magnet": 618
+    },
+    "plush": {
+      "grip": 487
+    }
+  },
+  "skip_reasons": {
+    "never pick: cable": 132,
+    "no feasible pick mode": 303,
+    "never pick: phone": 123,
+    "could not reach": 48,
+    "failed after 3 tries": 17,
+    "never pick: food": 145
+  },
+  "final_states": {
+    "DONE": 200
+  }
+}

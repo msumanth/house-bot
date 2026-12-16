@@ -1,0 +1,43 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, label="Cleanup run workflow (implemented in software/toypick/cycle.py)", labelloc=t, nodesep=0.35, ranksep=0.35];
+  node  [shape=box, style="rounded,filled", fillcolor="#f5f7fa", color="#7b8794", fontname="Helvetica", fontsize=10, width=2.6];
+  edge  [fontname="Helvetica", fontsize=9, color="#52606d"];
+
+  start [label="1. Start\napp, voice or schedule", fillcolor="#e3edf9", color="#2f6fbd"];
+  pre   [label="Precheck\nbattery ≥ 25%? bin empty?", shape=diamond, style="filled", width=2.8];
+  empty0[label="Empty bin at toy box first"];
+  scan  [label="2. Scan room\nRGB-D detections"];
+  order [label="Order toys nearest-first"];
+  gate  [label="Safety gate\nperson / pet / hand / cable / food /\nphone, moving, warm, >1 kg, >35 cm, <1.5 cm,\nlow confidence", shape=diamond, style="filled", fillcolor="#fde8e1", color="#c2410c", width=3.6];
+  skip  [label="Skip + log reason\n(photo in summary)", fillcolor="#fff7e6"];
+  modes [label="Rank modes\nmagnet / suction / grip / combined\n→ up to 3 tries"];
+  drive [label="3–4. Drive + park\ntoy 37.5 cm in front of shoulder"];
+  appr  [label="6. Approach pre-grasp\n10 cm clearance; magnet stem\ntouch-probes for steel"];
+  rerank[label="Steel found and magnet\nnot first? re-rank", shape=diamond, style="filled", width=2.8];
+  acq   [label="7. Acquire + lift 5 cm\ncheck hold sensors"];
+  held  [label="Held?", shape=diamond, style="filled"];
+  retry [label="Release, retreat,\nnext mode (≤3 tries)"];
+  stow  [label="8. Stow in onboard bin"];
+  full  [label="Bin full?", shape=diamond, style="filled"];
+  dump  [label="Drive to toy box, tip bin"];
+  more  [label="More toys?", shape=diamond, style="filled"];
+  dock  [label="9. Empty bin, dock,\nsend summary + skipped photos", fillcolor="#e3edf9", color="#2f6fbd"];
+  pause [label="ANY STATE: person or pet near\n→ freeze arm, resume same step", shape=note, fillcolor="#fde8e1", color="#c2410c"];
+  estop [label="ANY STATE: E-stop\n→ safe stop, abort, report", shape=note, fillcolor="#fde8e1", color="#c2410c"];
+
+  start -> pre;
+  pre -> scan [label="yes"]; pre -> empty0 [label="bin not empty"]; empty0 -> scan;
+  pre -> dock [label="battery low"];
+  scan -> order -> gate;
+  gate -> skip [label="unsafe"]; skip -> more;
+  gate -> modes [label="ok"];
+  modes -> skip [label="no feasible mode"];
+  modes -> drive -> appr -> rerank;
+  rerank -> appr [label="yes: new plan"]; rerank -> acq [label="no"];
+  acq -> held;
+  held -> stow [label="yes"];
+  held -> retry [label="no"]; retry -> appr [label="tries left"]; retry -> skip [label="3 failed"];
+  stow -> full; full -> dump [label="yes"]; full -> more [label="no"]; dump -> more;
+  more -> gate [label="yes"]; more -> dock [label="no"];
+  {rank=same; pause; estop;}
+}

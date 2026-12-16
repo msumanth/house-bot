@@ -1,0 +1,29 @@
+digraph G {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=12, label="Head electrical block diagram (hardware/schematics)", labelloc=t, nodesep=0.35, ranksep=0.7];
+  node  [shape=box, style="rounded,filled", fillcolor="#f5f7fa", color="#7b8794", fontname="Helvetica", fontsize=10];
+  edge  [fontname="Helvetica", fontsize=9, color="#52606d"];
+
+  in12 [label="J1 12 V in\nF1 5 A, D1 reverse"];
+  k1 [label="K1 relay\n(safety loop)", fillcolor="#fde8e1", color="#c2410c"];
+  loop [label="J2 E-stop loop\nfrom HB-Wrist", fillcolor="#fde8e1", color="#c2410c"];
+  opto [label="U6 PC817"];
+  buck [label="U1 buck 5 V"];
+  pico [label="A1 Raspberry Pi Pico\nRP2040", fillcolor="#e3edf9", color="#2f6fbd", width=2];
+  buf [label="U3 74HCT126\nhalf-duplex"];
+  servo [label="STS3215 servo\n(fingers)"];
+  q [label="Q1–Q3 AO3400A\nlow-side + SS34"];
+  pump [label="M1 pump"]; valve [label="SV1 valve"]; mag [label="EM1 magnet"];
+  vac [label="U4 vacuum sensor\n÷ 2/3 → ADC0"];
+  metal [label="J4 M8 metal sensor\n10k + 3.3 V clamp"];
+  tof [label="U5 VL53L0X\nI2C0"];
+  host [label="Main computer\nUSB serial", fillcolor="white"];
+
+  in12 -> k1 [label="V12"]; loop -> k1 [label="coil"]; loop -> opto; opto -> pico [label="GP19"];
+  in12 -> buck [label="V12"]; buck -> pico [label="VSYS"]; buck -> buf [label="5 V"]; buck -> vac [label="5 V"];
+  k1 -> servo [label="V_ACT", color="#c2410c"]; k1 -> pump [label="V_ACT", color="#c2410c"];
+  k1 -> valve [label="V_ACT", color="#c2410c"]; k1 -> mag [label="V_ACT", color="#c2410c"];
+  pico -> buf [label="GP0 TX, GP2 DIR"]; buf -> servo [label="DATA 1 Mbps"]; servo -> pico [label="GP1 RX ÷"];
+  pico -> q [label="GP16–18"]; q -> pump; q -> valve; q -> mag;
+  vac -> pico; metal -> pico [label="GP15"]; tof -> pico [label="GP4/5"];
+  host -> pico [dir=both, label="HB head protocol"];
+}

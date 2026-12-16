@@ -1,0 +1,10 @@
+digraph G {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=12, label="Safety layers for the toy-picking head (outer layers cannot be overridden by inner ones)", labelloc=t, nodesep=0.3, ranksep=0.3];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, width=6];
+  edge  [color="#9aa5b1", arrowhead=none];
+  l1 [label="Hardware: E-stop loop → K1 relay cuts 12 V to servo, pump, valve and magnet.\nFingers back-drive when unpowered; grip force capped by servo torque limit;\nvalve fails vented; no pinch gap when closed", fillcolor="#fde8e1", color="#c2410c"];
+  l2 [label="Head firmware: E-stop → fingers limp, suction vented, magnet off, actuation refused.\nHost silent 500 ms → freeze (keep holding). Force > 20 N refused. 2 min pump/magnet duty limit", fillcolor="#fbe9e1", color="#c2410c"];
+  l3 [label="Motion guard (platform): speed 0.25 m/s near people, workspace and zone limits,\nlease + watchdog per feature (feature-system design)", fillcolor="#fff7e6", color="#b7791f"];
+  l4 [label="Toy-pickup feature: safety gate skips people, pets, hands, cables, food, phones,\nmoving or warm objects; pause on person within 0.5 m; max 3 tries", fillcolor="#e3edf9", color="#2f6fbd"];
+  l1 -> l2 -> l3 -> l4;
+}
