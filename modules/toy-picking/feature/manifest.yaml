@@ -1,0 +1,40 @@
+# .hbf manifest for the toy-pickup chore, format from docs/software/feature-system-v0.1.md.
+# Prototype values; capability names for suction and magnet are new and need adding
+# to the platform capability list.
+id: com.housebot.toy-pickup
+name: Toy pickup
+version: 0.1.0
+publisher: housebot-official
+platform: ">=0.1 <1.0"
+
+requires:
+  - capability: mobility.base
+  - capability: perception.rgbd
+    min: { range_m: 2.0 }
+  - capability: manipulation.arm
+    min: { reach_m: 0.6, payload_kg: 0.5 }      # head is about 0.3 kg, plus toys
+  - capability: manipulation.gripper
+    min: { opening_mm: 80 }
+optional:
+  - capability: manipulation.suction            # enables Mode.SUCTION and COMBINED
+    min: { vacuum_kpa: -40 }
+  - capability: manipulation.magnet             # enables Mode.MAGNET
+  - capability: storage.bin
+
+permissions:
+  - camera.process_locally
+  - map.read
+  - motion.manipulate
+  - logs.pick_attempts                          # for learning, only with owner consent
+
+safety:
+  max_speed_mps: 0.4
+  max_grip_force_n: 20                          # head firmware refuses more
+  allowed_zones: [floor]
+  needs_supervision: true                       # prototype
+  stop_on_person_within_m: 0.5
+  max_object_mass_kg: 1.0
+  max_tries_per_object: 3
+
+entry: toypick.cycle:step                       # pure state machine; host runner executes actions
+schedule: { interruptible: true, typical_minutes: 12 }

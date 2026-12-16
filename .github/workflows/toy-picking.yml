@@ -1,0 +1,20 @@
+name: toy-picking module
+on:
+  push:
+    paths: ["modules/toy-picking/**", ".github/workflows/toy-picking.yml"]
+  pull_request:
+    paths: ["modules/toy-picking/**"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: modules/toy-picking/software
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -v
+      - run: python -m toypick.sim --runs 50

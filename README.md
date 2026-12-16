@@ -1,14 +1,13 @@
 # House bot
 
-**Confidential. Keep this repository private.** It describes ideas that may be patented. Most countries give no grace period for your own public disclosure, so nothing here should be published, demoed or shared before a provisional patent application is filed. See [patent landscape](docs/ip/patent-landscape-v1.md).
-
 House bot is a modular home robot that does chores, built to be sold as a consumer product. One wheeled base takes swappable hardware modules (arms, sensor head, floor cassette, tools), and each chore is a downloadable feature package that checks the robot has the hardware it needs before it installs.
 
 Target chores: picking up toys, washing dishes, folding clothes, floor cleaning, general cleaning and house monitoring.
 
 ## Status
 
-Design stage. No hardware or code exists yet. Everything here is v0.1 / v1 design work from November 2026, and most numbers are marked *(guess)* in the docs until they are checked.
+- **Toy-picking module (TPH-0), Dec 2026:** head design, circuit, printable parts, firmware and control software are in [modules/toy-picking](modules/toy-picking/). Verified in software (tests, collision check, simulation); not yet built.
+- **Everything else:** v0.1 / v1 design work from November 2026. Most numbers are marked *(guess)* in the docs until they are checked.
 
 ## Key design choices (proposed, not yet confirmed)
 
@@ -35,6 +34,7 @@ Design stage. No hardware or code exists yet. Everything here is v0.1 / v1 desig
 | [Toy-picking robot design v1](docs/chores/toy-picking-design-v1.md) | Arm specs, three-mode head, mode-choice rules, sensors and compute, pick cycle, parts list with costs |
 | [Chores ranked by difficulty and cost](docs/chores/chore-ranking.md) | Each chore's difficulty, hardware and cost, unit costs at volume, certification list, build order |
 | [Downloadable feature system v0.1](docs/software/feature-system-v0.1.md) | `.hbf` package format, capability declarations, install and update flow, three safety layers, store and licensing |
+| [Toy-picking module TPH-0](modules/toy-picking/README.md) | Buildable three-mode head: design, schematics, OpenSCAD/STL, Pico firmware, `toypick` software, diagrams, evidence |
 | [Patent landscape v1](docs/ip/patent-landscape-v1.md) | Freedom-to-operate risks, patentable ideas, how to file and what it costs (not legal advice) |
 
 Each document was exported from an editable Claude Doc, linked at the top of the file. Diagrams in those docs did not export to Markdown.
