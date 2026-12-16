@@ -1,0 +1,45 @@
+ref,qty,part,value_or_spec,package,example_part,unit_price_usd_guess,notes
+A1,1,Microcontroller board,Raspberry Pi Pico (RP2040),module,Raspberry Pi Pico H,4.00,Header version for socketing
+U1,1,Buck converter module,12 V to 5 V 3 A,module,MP1584EN module,1.50,Set to 5.0 V before fitting
+U3,1,Quad tri-state buffer,74HCT126,SOIC-14 or DIP-14,SN74HCT126N,0.60,HCT so 3.3 V logic is a valid high at 5 V
+U4,1,Vacuum pressure sensor,-100..0 kPa 0.5-4.5 V,module,CFSensor XGZP6847A100KPGN,6.00,Check output direction (0 kPa = 4.5 V or 0.5 V) and set config.py
+U5,1,Time-of-flight sensor breakout,VL53L0X 3.3 V,module,Pololu 2490 or GY-530,5.00,Palm window; has I2C pull-ups
+U6,1,Optocoupler,PC817,DIP-4,Sharp PC817,0.20,Safety loop sense
+K1,1,Relay,12 V coil 10 A contact SPST-NO,through-hole,Songle SRD-12VDC-SL-C,1.00,Cuts V_ACT when the safety loop opens. Production: rated safety relay
+F1,1,Fuse,5 A blade,ATO holder,Littelfuse 0287005,0.50,
+D1,1,Schottky diode,40 V 5 A,SMC,SS54,0.20,Reverse polarity protection
+D2,1,Schottky diode,30 V 200 mA,SOT-23,BAT54,0.10,USB/VSYS OR-ing
+D4,1,Zener diode,3.3 V,SOT-23,BZX84C3V3,0.05,Clamp on metal sensor input
+D5,1,Signal diode,100 V 200 mA,DO-35,1N4148,0.05,Relay coil flyback
+D6-D8,3,Schottky diode,40 V 3 A,SMA,SS34,0.10,Flyback on pump / valve / magnet
+Q1-Q3,3,N-MOSFET logic level,30 V 5.8 A Vgs(th) < 1.5 V,SOT-23,AO3400A,0.10,Low-side switches
+R4,1,Resistor,100 Ω,0805,,0.01,Bus series
+R5,1,Resistor,10 kΩ,0805,,0.01,Servo bus pull-up
+R6,1,Resistor,2.2 kΩ,0805,,0.01,RX divider top
+R7,1,Resistor,3.3 kΩ,0805,,0.01,RX divider bottom
+R8,1,Resistor,10 kΩ 1%,0805,,0.01,Vacuum divider top
+R9,1,Resistor,20 kΩ 1%,0805,,0.01,Vacuum divider bottom
+R10,1,Resistor,10 kΩ,0805,,0.01,Metal sensor series
+R11,1,Resistor,10 kΩ,0805,,0.01,Metal sensor pull-up
+R12,1,Resistor,2.2 kΩ,0805,,0.01,Opto LED (about 5 mA at 12 V)
+R13,1,Resistor,10 kΩ,0805,,0.01,Opto pull-up
+R14 R16 R18,3,Resistor,100 Ω,0805,,0.01,Gate series
+R15 R17 R19,3,Resistor,100 kΩ,0805,,0.01,Gate pull-down (off at reset)
+C1,1,Electrolytic capacitor,470 µF 25 V,radial 8 mm,,0.20,Bulk on V12
+C2,1,Ceramic capacitor,22 µF 10 V,1206,,0.10,5 V rail
+C3,1,Ceramic capacitor,100 nF,0805,,0.02,ADC filter
+J1,1,Power connector,XT30 male,panel,Amass XT30PW-M,0.60,12 V in
+J2,1,Safety loop connector,2-pin JST-XH,through-hole,,0.10,ESTOP_LOOP+ / ESTOP_LOOP−
+J3,1,Servo connector,3-pin 5264 / Feetech,through-hole,,0.10,
+J4,1,Metal sensor connector,3-pin JST-XH,through-hole,,0.10,
+J5,1,Actuator connectors,2-pin JST-XH x3,through-hole,,0.30,Pump / valve / magnet
+SERVO1,1,Serial bus servo,Feetech STS3215 12 V (C018 or C047),servo,Feetech STS3215,18.00,Gripper drive; position and load feedback
+M1,1,Vacuum pump,12 V diaphragm -60 kPa class,370 motor,Generic 370 vacuum pump 12 V,6.00,Mounted in base or under arm on prototype
+SV1,1,Solenoid valve,12 V 3-way 2-position,mini,Generic 0520E 3-way 12 V,4.00,De-energised = cup vented (fails releasing)
+EM1,1,Holding electromagnet,12 V 20x15 mm about 2.5 kg,cylinder,P20/15 12 V,4.00,Prototype stand-in for the electro-permanent magnet
+MS1,1,Inductive proximity sensor,M8 2 mm NPN NO 6-36 V,M8 barrel,LJ8A3-2-Z/BX,4.00,Senses steel at hover
+CUP1,1,Suction cup,30 mm 1.5-bellows silicone,M5 thread,Piab/SMC style 30 mm bellows,3.00,
+TUBE1,1,Vacuum tube,4 mm OD 2.5 mm ID silicone 1.5 m,,,2.00,
+SPR1,1,Compression spring,8 mm OD 0.6 mm wire 25 mm free,,,0.20,Plunger return
+HW1,1,Screws and inserts,M2 / M3 assortment + M3 heat-set inserts,,,5.00,See cad.md
+PRINT1,1,3D printed parts,PETG ~120 g + TPU 95A ~25 g,,,4.00,See cad/README
